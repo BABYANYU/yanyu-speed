@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { WebApplication, WithContext } from 'schema-dts';
-import { Barlow, Barlow_Semi_Condensed } from 'next/font/google';
 import * as stylex from '@stylexjs/stylex';
-import { stylexPropsWithClassName } from 'stylex-webpack/utils';
 import 'minireset.css';
 import '@/styles/globals.css';
 import 'stylex-webpack/stylex.css';
@@ -10,9 +8,6 @@ import { colors, fonts } from '../styles/tokens.stylex';
 import { ThemeScript } from '@/components/theme-script';
 import { ColorSchemeProvider } from '@/context/color-scheme-provider';
 import { Toasts } from '@/components/toasts';
-
-const barlow = Barlow({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-barlow', display: 'swap' });
-const barlowSemiCondensed = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['500'], variable: '--font-barlow-semi-condensed', display: 'swap' });
 
 const styles = stylex.create({
   html: {
@@ -27,8 +22,8 @@ const styles = stylex.create({
 });
 
 // Modified by 烟雨: derivative branding, operator metadata and local icon.
-const SITE_NAME = 'Yanyu.Speed';
-const APP_NAME = 'Yanyu.Speed';
+const SITE_NAME = 'YANYU SPEED';
+const APP_NAME = 'YANYU SPEED';
 const DESCRIPTION = '测量当前设备到 Cloudflare 的下载、上传速度、延迟与抖动。';
 
 const jsonLd: WithContext<WebApplication> = {
@@ -91,7 +86,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="zh-CN" suppressHydrationWarning {...stylexPropsWithClassName(stylex.props(styles.html), barlow.variable, barlowSemiCondensed.variable)}>
+    <html lang="zh-CN" suppressHydrationWarning {...stylex.props(styles.html)}>
       <body suppressHydrationWarning {...stylex.props(styles.body)}>
         <ThemeScript />
         <ColorSchemeProvider>

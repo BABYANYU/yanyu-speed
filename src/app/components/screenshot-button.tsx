@@ -24,9 +24,9 @@ function save(image: Promise<Blob>) {
       link.download = `Yanyu.Speed-${new Date().toISOString().slice(0, 19).replaceAll(RE_TIMESTAMP_SEPARATORS, '-')}.png`;
       link.click();
       void wait(1000).then(() => URL.revokeObjectURL(url));
-      toast.success('Screenshot saved');
+      toast.success('截图已保存');
     })
-    .catch(() => toast.error('Screenshot failed'));
+    .catch(() => toast.error('截图失败'));
 }
 
 /** Copies a picture of the finished result with personal details masked. */
@@ -64,13 +64,14 @@ export function ScreenshotButton({ children }: React.PropsWithChildren) {
 
       : clipboard.write([new ClipboardItem({ 'image/png': image })]);
     copy
-      .then(() => toast.success('Screenshot copied to clipboard'))
+      .then(() => toast.success('截图已复制到剪贴板'))
       .catch(() => save(image));
   };
 
   return (
     <Button
       disabled={phase !== 'done' || capturing}
+      aria-label="截图"
       onClick={screenshot}
       {...stylex.props(menuStyles.trigger, menuStyles.labelled)}
     >

@@ -17,9 +17,9 @@ const styles = stylex.create({
 });
 
 const ITEMS: ColorSchemeMenuItem[] = ([
-  { value: 'system', text: 'System', Icon: MonitorIcon },
-  { value: 'light', text: 'Light', Icon: SunIcon },
-  { value: 'dark', text: 'Dark', Icon: MoonIcon }
+  { value: 'system', text: '跟随系统', Icon: MonitorIcon },
+  { value: 'light', text: '浅色', Icon: SunIcon },
+  { value: 'dark', text: '深色', Icon: MoonIcon }
 ] as const).map(({ value, text, Icon }) => ({
   value,
   labelSlot: (
@@ -44,7 +44,7 @@ export function ThemeMenu() {
             from the server's, and that hydration re-render drops the class the blocking
             theme script applied.
           */}
-          <MonitorIcon size={18} strokeWidth={1.8} aria-hidden data-theme-icon="system" />
+          <MoonIcon size={20} strokeWidth={1.8} aria-hidden data-theme-icon="system" />
           <SunIcon size={18} strokeWidth={1.8} aria-hidden data-theme-icon="light" />
           <MoonIcon size={18} strokeWidth={1.8} aria-hidden data-theme-icon="dark" />
         </>

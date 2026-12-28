@@ -24,7 +24,7 @@ export function ColorSchemeMenu({ items, triggerSlot, checkSlot }: ColorSchemeMe
 
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger aria-label="Appearance" title="Appearance" {...stylex.props(styles.trigger)}>
+      <Menu.Trigger aria-label="外观" title="外观" {...stylex.props(styles.trigger)}>
         {triggerSlot}
       </Menu.Trigger>
       <Menu.Portal>

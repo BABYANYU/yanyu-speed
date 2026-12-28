@@ -1319,7 +1319,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-==== next 16.4.2 / license.md ====
+==== next 16.4.5 / license.md ====
 The MIT License (MIT)
 
 Copyright (c) 2025 Vercel, Inc.

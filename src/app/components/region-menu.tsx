@@ -1,4 +1,4 @@
-import { CheckIcon, ServerIcon } from 'lucide-react';
+import { CheckIcon, ChevronDownIcon } from 'lucide-react';
 import { RegionMenuClient } from './region-menu.client';
 import type { Target } from '@/lib/targets';
 
@@ -7,7 +7,7 @@ export function RegionMenu({ targets }: { targets: readonly Target[] }) {
   return (
     <RegionMenuClient
       targets={targets}
-      triggerIconSlot={<ServerIcon size={18} strokeWidth={1.8} aria-hidden />}
+      triggerIconSlot={<ChevronDownIcon size={18} strokeWidth={1.8} aria-hidden />}
       checkSlot={<CheckIcon size={16} strokeWidth={2} aria-hidden />}
     />
   );
